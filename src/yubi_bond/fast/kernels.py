@@ -104,36 +104,36 @@ def _discount_factors_and_derivs(
 
     safe_base = np.where((~simple_last) & valid_domain, base, 1.0)
     exps = times * freq[:, None]
-    with np.errstate(over="ignore", invalid="ignore"):
+    with np.errstate(over="ignore", invalid="ignore", divide="ignore"):
         dfs_comp = np.where(mask, np.power(safe_base[:, None], -exps), 0.0)
 
-    safe_last_denom = np.where(simple_last & valid_domain, last_denom, 1.0)
-    dfs_last = np.zeros_like(dfs_comp)
-    dfs_last[:, 0] = np.where(mask[:, 0], 1.0 / safe_last_denom, 0.0)
+        safe_last_denom = np.where(simple_last & valid_domain, last_denom, 1.0)
+        dfs_last = np.zeros_like(dfs_comp)
+        dfs_last[:, 0] = np.where(mask[:, 0], 1.0 / safe_last_denom, 0.0)
 
-    dfs = np.where(simple_last[:, None], dfs_last, dfs_comp)
-    pvs = cfs * dfs
-    dirty = np.where(valid_domain, np.sum(pvs, axis=1), np.nan)
+        dfs = np.where(simple_last[:, None], dfs_last, dfs_comp)
+        pvs = cfs * dfs
+        dirty = np.where(valid_domain, np.sum(pvs, axis=1), np.nan)
 
-    if convention == "annual":
-        # P(y) = sum CF_k * (1 + y)^(-t_k) for compound rows
-        d1_comp = -np.sum(times * pvs, axis=1) / safe_base_ann
-        d2_comp = np.sum(times * (times + 1.0) * pvs, axis=1) / (safe_base_ann * safe_base_ann)
-        # For last-period simple rows: u = 1 + t0 * y_per, dy_per/dy = (1 + y_per/f) / (1 + y)
-        dy_per_dy = base / safe_base_ann
-        du_dy = t0 * dy_per_dy
-        d2u_dy2 = t0 * (1.0 / freq - 1.0) * dy_per_dy / safe_base_ann
-        d1_last = -pvs[:, 0] * du_dy / safe_last_denom
-        d2_last = pvs[:, 0] * (
-            2.0 * (du_dy * du_dy) / (safe_last_denom * safe_last_denom)
-            - d2u_dy2 / safe_last_denom
-        )
-    else:
-        d1_comp = -np.sum(times * pvs, axis=1) / safe_base
-        inv_f = 1.0 / freq[:, None]
-        d2_comp = np.sum(times * (times + inv_f) * pvs, axis=1) / (safe_base * safe_base)
-        d1_last = -t0 * pvs[:, 0] / safe_last_denom
-        d2_last = 2.0 * (t0 * t0) * pvs[:, 0] / (safe_last_denom * safe_last_denom)
+        if convention == "annual":
+            # P(y) = sum CF_k * (1 + y)^(-t_k) for compound rows
+            d1_comp = -np.sum(times * pvs, axis=1) / safe_base_ann
+            d2_comp = np.sum(times * (times + 1.0) * pvs, axis=1) / (safe_base_ann * safe_base_ann)
+            # For last-period simple rows: u = 1 + t0 * y_per, dy_per/dy = (1 + y_per/f) / (1 + y)
+            dy_per_dy = base / safe_base_ann
+            du_dy = t0 * dy_per_dy
+            d2u_dy2 = t0 * (1.0 / freq - 1.0) * dy_per_dy / safe_base_ann
+            d1_last = -pvs[:, 0] * du_dy / safe_last_denom
+            d2_last = pvs[:, 0] * (
+                2.0 * (du_dy * du_dy) / (safe_last_denom * safe_last_denom)
+                - d2u_dy2 / safe_last_denom
+            )
+        else:
+            d1_comp = -np.sum(times * pvs, axis=1) / safe_base
+            inv_f = 1.0 / freq[:, None]
+            d2_comp = np.sum(times * (times + inv_f) * pvs, axis=1) / (safe_base * safe_base)
+            d1_last = -t0 * pvs[:, 0] / safe_last_denom
+            d2_last = 2.0 * (t0 * t0) * pvs[:, 0] / (safe_last_denom * safe_last_denom)
 
     d1 = np.where(valid_domain, np.where(simple_last, d1_last, d1_comp), np.nan)
     d2 = np.where(valid_domain, np.where(simple_last, d2_last, d2_comp), np.nan)

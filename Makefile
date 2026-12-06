@@ -19,7 +19,7 @@ run-local:
 	PYTHONPATH=src $(PYTHON) -m yubi_bond.demo
 
 test:
-	PYTHONPATH=src $(PYTEST)
+	PYTHONPATH=src $(PYTEST) --cov=yubi_bond --cov-report=term-missing
 
 test-fast:
 	PYTHONPATH=src $(PYTEST) -m "not slow and not property"

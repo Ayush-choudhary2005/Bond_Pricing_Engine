@@ -99,7 +99,9 @@ def discount_factors_and_times(
             t_periods = t * f
             if yield_convention == YieldConvention.CONTINUOUS:
                 dfs = [(-yield_rate * t).exp()]
-            elif yield_convention == YieldConvention.SIMPLE or t_periods <= ONE:
+            elif yield_convention == YieldConvention.SIMPLE or (
+                yield_convention == YieldConvention.PERIODIC and t_periods <= ONE
+            ):
                 denom = ONE + yield_rate * t
                 if denom <= ZERO:
                     raise PricingError(f"Yield {yield_rate} violates 1 + y*t > 0")

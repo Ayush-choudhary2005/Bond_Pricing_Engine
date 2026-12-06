@@ -288,7 +288,7 @@ def _prepare_row(
     if ts.coupon_type == CouponType.ZERO:
         t0 = float(zero_coupon_time_years(settle, ts.maturity_date, ts.day_count))
         times_f = [t0]
-        is_last = (t0 * f) <= 1.0
+        is_last = (t0 * f) <= 1.0 and conv == "periodic"
     else:
         times_f = [(w_f + k) / f for k in range(len(amounts_f))]
         is_last = len(amounts_f) == 1 and w_f <= 1.0

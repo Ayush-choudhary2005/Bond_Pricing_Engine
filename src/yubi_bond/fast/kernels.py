@@ -119,10 +119,15 @@ def _discount_factors_and_derivs(
         # P(y) = sum CF_k * (1 + y)^(-t_k) for compound rows
         d1_comp = -np.sum(times * pvs, axis=1) / safe_base_ann
         d2_comp = np.sum(times * (times + 1.0) * pvs, axis=1) / (safe_base_ann * safe_base_ann)
-        # For last-period simple rows: dy_per/dy = (1 + y_per/f) / (1 + y)
+        # For last-period simple rows: u = 1 + t0 * y_per, dy_per/dy = (1 + y_per/f) / (1 + y)
         dy_per_dy = base / safe_base_ann
-        d1_last = -t0 * pvs[:, 0] / safe_last_denom * dy_per_dy
-        d2_last = 2.0 * (t0 * t0) * pvs[:, 0] / (safe_last_denom * safe_last_denom) * (dy_per_dy * dy_per_dy)
+        du_dy = t0 * dy_per_dy
+        d2u_dy2 = t0 * (1.0 / freq - 1.0) * dy_per_dy / safe_base_ann
+        d1_last = -pvs[:, 0] * du_dy / safe_last_denom
+        d2_last = pvs[:, 0] * (
+            2.0 * (du_dy * du_dy) / (safe_last_denom * safe_last_denom)
+            - d2u_dy2 / safe_last_denom
+        )
     else:
         d1_comp = -np.sum(times * pvs, axis=1) / safe_base
         inv_f = 1.0 / freq[:, None]

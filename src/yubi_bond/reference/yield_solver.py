@@ -62,7 +62,9 @@ def _price_and_derivative(
             return dirty, d_dirty
 
         if yield_convention == YieldConvention.SIMPLE or (
-            term_sheet.coupon_type == CouponType.ZERO and times[0] * f <= ONE
+            term_sheet.coupon_type == CouponType.ZERO
+            and yield_convention == YieldConvention.PERIODIC
+            and times[0] * f <= ONE
         ):
             d_dirty = sum(
                 (-t * cf * df * df for t, cf, df in zip(times, amounts, dfs, strict=True)),

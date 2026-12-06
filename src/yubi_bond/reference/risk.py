@@ -116,7 +116,9 @@ def analytic_risk(
             mod_dur = macaulay
             convexity = sum((t * t * pv for t, pv in zip(times, pvs, strict=True)), ZERO) / dirty
         elif yield_convention == YieldConvention.SIMPLE or (
-            term_sheet.coupon_type == CouponType.ZERO and times[0] * f <= ONE
+            term_sheet.coupon_type == CouponType.ZERO
+            and yield_convention == YieldConvention.PERIODIC
+            and times[0] * f <= ONE
         ):
             mod_dur = (
                 sum(
@@ -137,14 +139,25 @@ def analytic_risk(
             )
         elif yield_convention == YieldConvention.ANNUAL:
             base_ann = ONE + yield_rate
-            mod_dur = macaulay / base_ann
-            convexity = (
-                sum(
-                    (t * (t + ONE) * pv for t, pv in zip(times, pvs, strict=True)),
-                    ZERO,
+            if term_sheet.coupon_type != CouponType.ZERO and n == 1 and sc.w <= ONE:
+                y_per = _to_periodic_yield(yield_rate, term_sheet.frequency, yield_convention)
+                y_over_f = y_per / f
+                u = ONE + sc.w * y_over_f
+                t0 = times[0]
+                dy_per_dy = (ONE + y_over_f) / base_ann
+                du_dy = t0 * dy_per_dy
+                d2u_dy2 = t0 * (ONE / f - ONE) * dy_per_dy / base_ann
+                mod_dur = du_dy / u
+                convexity = (two * du_dy * du_dy) / (u * u) - d2u_dy2 / u
+            else:
+                mod_dur = macaulay / base_ann
+                convexity = (
+                    sum(
+                        (t * (t + ONE) * pv for t, pv in zip(times, pvs, strict=True)),
+                        ZERO,
+                    )
+                    / (dirty * base_ann * base_ann)
                 )
-                / (dirty * base_ann * base_ann)
-            )
         else:
             # PERIODIC
             y_per = _to_periodic_yield(yield_rate, term_sheet.frequency, yield_convention)

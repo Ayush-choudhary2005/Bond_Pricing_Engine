@@ -11,3 +11,13 @@ Honest log of AI-generated errors, wrong assumptions, or subtle bugs caught duri
 - **What was wrong:** `discount_factors_and_times` and `_domain_lower_bound` called `year_fraction(..., DayCount.ACT_ACT_ICMA)` for zero-coupon bonds without `ref_start`/`ref_end`/`freq`, raising `DayCountError`.
 - **How it was diagnosed:** The 1,000-bond seeded round-trip test generated a zero-coupon bond with `DayCount.ACT_ACT_ICMA`.
 - **How it was fixed:** Added `zero_coupon_time_years` in `reference/pricing.py`, which maps `ACT/ACT_ICMA` to `ACT/ACT_ISDA` for zero-coupon bonds lacking coupon reference periods, and shared it with `yield_solver.py`.
+
+## 3. Last-period `YieldConvention.ANNUAL` analytic duration/convexity mismatch (T7.3)
+- **What was wrong:** `reference/risk.py` used `macaulay / (1 + y)` for `YieldConvention.ANNUAL` even in the last coupon period (`n == 1 and w <= 1`), where pricing uses simple interest `1 + w * y_per / f` rather than compound `(1 + y)^(-t)`.
+- **How it was diagnosed:** The 2,000-bond Reference-vs-Fast parity suite flagged a 2.0% duration discrepancy on a last-period `ANNUAL` bond (`PAR32`), because `fast/kernels.py` differentiated the simple-interest formula while `reference/risk.py` used the compound formula.
+- **How it was fixed:** Added the exact last-period `ANNUAL` first/second derivative branch to `reference/risk.py` (and aligned `fast/kernels.py` second derivative).
+
+## 4. Short zero-coupon bond `ANNUAL` convention parity (T7.3)
+- **What was wrong:** For zero-coupon bonds with `t * f <= 1` under `YieldConvention.ANNUAL`, `reference/pricing.py` used `1 + y * t` while `fast/kernels.py` converted `y` to `y_per` first.
+- **How it was diagnosed:** The 2,000-bond parity suite flagged a `4.8e-7` price discrepancy on short zero-coupon `ANNUAL` bond `PAR210`.
+- **How it was fixed:** Scoped the `t * f <= 1` simple-interest branch for zero-coupon bonds to `YieldConvention.PERIODIC` in both reference and fast engines, so `ANNUAL` consistently uses `(1 + y)^(-t)`.

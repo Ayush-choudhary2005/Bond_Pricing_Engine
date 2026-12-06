@@ -1,0 +1,715 @@
+[
+  {
+    "settlement_date": "2025-04-10",
+    "term_sheet": {
+      "amortization_schedule": null,
+      "business_day_convention": "modified_following",
+      "calendar": "weekend",
+      "coupon_rate": "0",
+      "coupon_steps": null,
+      "coupon_type": "zero",
+      "day_count": "ACT/365F",
+      "end_of_month": false,
+      "ex_coupon_days": 0,
+      "face_value": "100",
+      "first_coupon_date": null,
+      "frequency": 4,
+      "isin": "YUBI-ZERO-00",
+      "issue_date": "2023-03-16",
+      "maturity_date": "2031-03-14",
+      "redemption_pct": "100",
+      "settlement_lag_days": 2,
+      "stub": "short_first"
+    },
+    "yield_convention": "periodic",
+    "yield_rate": "0.0828"
+  },
+  {
+    "settlement_date": "2025-04-10",
+    "term_sheet": {
+      "amortization_schedule": null,
+      "business_day_convention": "modified_following",
+      "calendar": "weekend",
+      "coupon_rate": "0.045",
+      "coupon_steps": [
+        {
+          "coupon_rate": "0.065",
+          "effective_date": "2026-01-15"
+        },
+        {
+          "coupon_rate": "0.080",
+          "effective_date": "2028-01-15"
+        }
+      ],
+      "coupon_type": "step_up",
+      "day_count": "30/360_US",
+      "end_of_month": false,
+      "ex_coupon_days": 0,
+      "face_value": "100",
+      "first_coupon_date": null,
+      "frequency": 1,
+      "isin": "YUBI-STEP-01",
+      "issue_date": "2024-01-15",
+      "maturity_date": "2029-01-15",
+      "redemption_pct": "100",
+      "settlement_lag_days": 2,
+      "stub": "short_first"
+    },
+    "yield_convention": "periodic",
+    "yield_rate": "0.0803"
+  },
+  {
+    "settlement_date": "2025-04-10",
+    "term_sheet": {
+      "amortization_schedule": [
+        {
+          "date": "2026-01-15",
+          "pct": "30"
+        },
+        {
+          "date": "2027-01-15",
+          "pct": "30"
+        },
+        {
+          "date": "2028-01-15",
+          "pct": "40"
+        }
+      ],
+      "business_day_convention": "modified_following",
+      "calendar": "weekend",
+      "coupon_rate": "0.0725",
+      "coupon_steps": null,
+      "coupon_type": "amortizing",
+      "day_count": "30/360_US",
+      "end_of_month": false,
+      "ex_coupon_days": 0,
+      "face_value": "1000",
+      "first_coupon_date": null,
+      "frequency": 1,
+      "isin": "YUBI-AMORT-02",
+      "issue_date": "2024-01-15",
+      "maturity_date": "2028-01-15",
+      "redemption_pct": "100",
+      "settlement_lag_days": 2,
+      "stub": "short_first"
+    },
+    "yield_convention": "periodic",
+    "yield_rate": "0.0753"
+  },
+  {
+    "settlement_date": "2025-04-10",
+    "term_sheet": {
+      "amortization_schedule": null,
+      "business_day_convention": "modified_following",
+      "calendar": "weekend",
+      "coupon_rate": "0.0451",
+      "coupon_steps": null,
+      "coupon_type": "fixed",
+      "day_count": "30E/360",
+      "end_of_month": false,
+      "ex_coupon_days": 0,
+      "face_value": "100",
+      "first_coupon_date": null,
+      "frequency": 4,
+      "isin": "YUBI-FIX-03",
+      "issue_date": "2023-10-22",
+      "maturity_date": "2033-10-19",
+      "redemption_pct": "100",
+      "settlement_lag_days": 2,
+      "stub": "short_first"
+    },
+    "yield_convention": "periodic",
+    "yield_rate": "0.0598"
+  },
+  {
+    "settlement_date": "2025-04-10",
+    "term_sheet": {
+      "amortization_schedule": null,
+      "business_day_convention": "modified_following",
+      "calendar": "weekend",
+      "coupon_rate": "0.063",
+      "coupon_steps": null,
+      "coupon_type": "fixed",
+      "day_count": "ACT/365F",
+      "end_of_month": false,
+      "ex_coupon_days": 0,
+      "face_value": "100",
+      "first_coupon_date": null,
+      "frequency": 2,
+      "isin": "YUBI-FIX-04",
+      "issue_date": "2023-02-25",
+      "maturity_date": "2027-02-24",
+      "redemption_pct": "100",
+      "settlement_lag_days": 2,
+      "stub": "short_first"
+    },
+    "yield_convention": "periodic",
+    "yield_rate": "0.0768"
+  },
+  {
+    "settlement_date": "2025-04-10",
+    "term_sheet": {
+      "amortization_schedule": null,
+      "business_day_convention": "modified_following",
+      "calendar": "weekend",
+      "coupon_rate": "0.0609",
+      "coupon_steps": null,
+      "coupon_type": "fixed",
+      "day_count": "ACT/360",
+      "end_of_month": false,
+      "ex_coupon_days": 0,
+      "face_value": "100",
+      "first_coupon_date": null,
+      "frequency": 4,
+      "isin": "YUBI-FIX-05",
+      "issue_date": "2023-12-31",
+      "maturity_date": "2033-12-28",
+      "redemption_pct": "100",
+      "settlement_lag_days": 2,
+      "stub": "short_first"
+    },
+    "yield_convention": "periodic",
+    "yield_rate": "0.0541"
+  },
+  {
+    "settlement_date": "2025-04-10",
+    "term_sheet": {
+      "amortization_schedule": null,
+      "business_day_convention": "modified_following",
+      "calendar": "weekend",
+      "coupon_rate": "0",
+      "coupon_steps": null,
+      "coupon_type": "zero",
+      "day_count": "ACT/365F",
+      "end_of_month": false,
+      "ex_coupon_days": 0,
+      "face_value": "100",
+      "first_coupon_date": null,
+      "frequency": 2,
+      "isin": "YUBI-ZERO-06",
+      "issue_date": "2023-07-12",
+      "maturity_date": "2031-07-10",
+      "redemption_pct": "100",
+      "settlement_lag_days": 2,
+      "stub": "short_first"
+    },
+    "yield_convention": "periodic",
+    "yield_rate": "0.085"
+  },
+  {
+    "settlement_date": "2025-04-10",
+    "term_sheet": {
+      "amortization_schedule": null,
+      "business_day_convention": "modified_following",
+      "calendar": "weekend",
+      "coupon_rate": "0.045",
+      "coupon_steps": [
+        {
+          "coupon_rate": "0.065",
+          "effective_date": "2026-01-15"
+        },
+        {
+          "coupon_rate": "0.080",
+          "effective_date": "2028-01-15"
+        }
+      ],
+      "coupon_type": "step_up",
+      "day_count": "30/360_US",
+      "end_of_month": false,
+      "ex_coupon_days": 0,
+      "face_value": "100",
+      "first_coupon_date": null,
+      "frequency": 1,
+      "isin": "YUBI-STEP-07",
+      "issue_date": "2024-01-15",
+      "maturity_date": "2029-01-15",
+      "redemption_pct": "100",
+      "settlement_lag_days": 2,
+      "stub": "short_first"
+    },
+    "yield_convention": "periodic",
+    "yield_rate": "0.0553"
+  },
+  {
+    "settlement_date": "2025-04-10",
+    "term_sheet": {
+      "amortization_schedule": [
+        {
+          "date": "2026-01-15",
+          "pct": "30"
+        },
+        {
+          "date": "2027-01-15",
+          "pct": "30"
+        },
+        {
+          "date": "2028-01-15",
+          "pct": "40"
+        }
+      ],
+      "business_day_convention": "modified_following",
+      "calendar": "weekend",
+      "coupon_rate": "0.0725",
+      "coupon_steps": null,
+      "coupon_type": "amortizing",
+      "day_count": "30/360_US",
+      "end_of_month": false,
+      "ex_coupon_days": 0,
+      "face_value": "1000",
+      "first_coupon_date": null,
+      "frequency": 1,
+      "isin": "YUBI-AMORT-08",
+      "issue_date": "2024-01-15",
+      "maturity_date": "2028-01-15",
+      "redemption_pct": "100",
+      "settlement_lag_days": 2,
+      "stub": "short_first"
+    },
+    "yield_convention": "periodic",
+    "yield_rate": "0.0529"
+  },
+  {
+    "settlement_date": "2025-04-10",
+    "term_sheet": {
+      "amortization_schedule": null,
+      "business_day_convention": "modified_following",
+      "calendar": "weekend",
+      "coupon_rate": "0.0734",
+      "coupon_steps": null,
+      "coupon_type": "fixed",
+      "day_count": "30E/360",
+      "end_of_month": false,
+      "ex_coupon_days": 0,
+      "face_value": "100",
+      "first_coupon_date": null,
+      "frequency": 2,
+      "isin": "YUBI-FIX-09",
+      "issue_date": "2023-03-28",
+      "maturity_date": "2035-03-25",
+      "redemption_pct": "100",
+      "settlement_lag_days": 2,
+      "stub": "short_first"
+    },
+    "yield_convention": "periodic",
+    "yield_rate": "0.0411"
+  },
+  {
+    "settlement_date": "2025-04-10",
+    "term_sheet": {
+      "amortization_schedule": null,
+      "business_day_convention": "modified_following",
+      "calendar": "weekend",
+      "coupon_rate": "0.0806",
+      "coupon_steps": null,
+      "coupon_type": "fixed",
+      "day_count": "ACT/365F",
+      "end_of_month": false,
+      "ex_coupon_days": 0,
+      "face_value": "100",
+      "first_coupon_date": null,
+      "frequency": 2,
+      "isin": "YUBI-FIX-10",
+      "issue_date": "2023-07-20",
+      "maturity_date": "2033-07-17",
+      "redemption_pct": "100",
+      "settlement_lag_days": 2,
+      "stub": "short_first"
+    },
+    "yield_convention": "periodic",
+    "yield_rate": "0.0441"
+  },
+  {
+    "settlement_date": "2025-04-10",
+    "term_sheet": {
+      "amortization_schedule": null,
+      "business_day_convention": "modified_following",
+      "calendar": "weekend",
+      "coupon_rate": "0.0771",
+      "coupon_steps": null,
+      "coupon_type": "fixed",
+      "day_count": "ACT/360",
+      "end_of_month": false,
+      "ex_coupon_days": 0,
+      "face_value": "100",
+      "first_coupon_date": null,
+      "frequency": 1,
+      "isin": "YUBI-FIX-11",
+      "issue_date": "2023-10-25",
+      "maturity_date": "2033-10-22",
+      "redemption_pct": "100",
+      "settlement_lag_days": 2,
+      "stub": "short_first"
+    },
+    "yield_convention": "periodic",
+    "yield_rate": "0.0591"
+  },
+  {
+    "settlement_date": "2025-04-10",
+    "term_sheet": {
+      "amortization_schedule": null,
+      "business_day_convention": "modified_following",
+      "calendar": "weekend",
+      "coupon_rate": "0",
+      "coupon_steps": null,
+      "coupon_type": "zero",
+      "day_count": "ACT/365F",
+      "end_of_month": false,
+      "ex_coupon_days": 0,
+      "face_value": "100",
+      "first_coupon_date": null,
+      "frequency": 2,
+      "isin": "YUBI-ZERO-12",
+      "issue_date": "2023-11-18",
+      "maturity_date": "2033-11-15",
+      "redemption_pct": "100",
+      "settlement_lag_days": 2,
+      "stub": "short_first"
+    },
+    "yield_convention": "periodic",
+    "yield_rate": "0.0813"
+  },
+  {
+    "settlement_date": "2025-04-10",
+    "term_sheet": {
+      "amortization_schedule": null,
+      "business_day_convention": "modified_following",
+      "calendar": "weekend",
+      "coupon_rate": "0.045",
+      "coupon_steps": [
+        {
+          "coupon_rate": "0.065",
+          "effective_date": "2026-01-15"
+        },
+        {
+          "coupon_rate": "0.080",
+          "effective_date": "2028-01-15"
+        }
+      ],
+      "coupon_type": "step_up",
+      "day_count": "30/360_US",
+      "end_of_month": false,
+      "ex_coupon_days": 0,
+      "face_value": "100",
+      "first_coupon_date": null,
+      "frequency": 1,
+      "isin": "YUBI-STEP-13",
+      "issue_date": "2024-01-15",
+      "maturity_date": "2029-01-15",
+      "redemption_pct": "100",
+      "settlement_lag_days": 2,
+      "stub": "short_first"
+    },
+    "yield_convention": "periodic",
+    "yield_rate": "0.0817"
+  },
+  {
+    "settlement_date": "2025-04-10",
+    "term_sheet": {
+      "amortization_schedule": [
+        {
+          "date": "2026-01-15",
+          "pct": "30"
+        },
+        {
+          "date": "2027-01-15",
+          "pct": "30"
+        },
+        {
+          "date": "2028-01-15",
+          "pct": "40"
+        }
+      ],
+      "business_day_convention": "modified_following",
+      "calendar": "weekend",
+      "coupon_rate": "0.0725",
+      "coupon_steps": null,
+      "coupon_type": "amortizing",
+      "day_count": "30/360_US",
+      "end_of_month": false,
+      "ex_coupon_days": 0,
+      "face_value": "1000",
+      "first_coupon_date": null,
+      "frequency": 1,
+      "isin": "YUBI-AMORT-14",
+      "issue_date": "2024-01-15",
+      "maturity_date": "2028-01-15",
+      "redemption_pct": "100",
+      "settlement_lag_days": 2,
+      "stub": "short_first"
+    },
+    "yield_convention": "periodic",
+    "yield_rate": "0.0762"
+  },
+  {
+    "settlement_date": "2025-04-10",
+    "term_sheet": {
+      "amortization_schedule": null,
+      "business_day_convention": "modified_following",
+      "calendar": "weekend",
+      "coupon_rate": "0.0835",
+      "coupon_steps": null,
+      "coupon_type": "fixed",
+      "day_count": "30E/360",
+      "end_of_month": false,
+      "ex_coupon_days": 0,
+      "face_value": "100",
+      "first_coupon_date": null,
+      "frequency": 1,
+      "isin": "YUBI-FIX-15",
+      "issue_date": "2023-11-05",
+      "maturity_date": "2029-11-03",
+      "redemption_pct": "100",
+      "settlement_lag_days": 2,
+      "stub": "short_first"
+    },
+    "yield_convention": "periodic",
+    "yield_rate": "0.0768"
+  },
+  {
+    "settlement_date": "2025-04-10",
+    "term_sheet": {
+      "amortization_schedule": null,
+      "business_day_convention": "modified_following",
+      "calendar": "weekend",
+      "coupon_rate": "0.0638",
+      "coupon_steps": null,
+      "coupon_type": "fixed",
+      "day_count": "ACT/365F",
+      "end_of_month": false,
+      "ex_coupon_days": 0,
+      "face_value": "100",
+      "first_coupon_date": null,
+      "frequency": 4,
+      "isin": "YUBI-FIX-16",
+      "issue_date": "2023-10-09",
+      "maturity_date": "2027-10-08",
+      "redemption_pct": "100",
+      "settlement_lag_days": 2,
+      "stub": "short_first"
+    },
+    "yield_convention": "periodic",
+    "yield_rate": "0.068"
+  },
+  {
+    "settlement_date": "2025-04-10",
+    "term_sheet": {
+      "amortization_schedule": null,
+      "business_day_convention": "modified_following",
+      "calendar": "weekend",
+      "coupon_rate": "0.0633",
+      "coupon_steps": null,
+      "coupon_type": "fixed",
+      "day_count": "ACT/360",
+      "end_of_month": false,
+      "ex_coupon_days": 0,
+      "face_value": "100",
+      "first_coupon_date": null,
+      "frequency": 1,
+      "isin": "YUBI-FIX-17",
+      "issue_date": "2023-09-18",
+      "maturity_date": "2029-09-16",
+      "redemption_pct": "100",
+      "settlement_lag_days": 2,
+      "stub": "short_first"
+    },
+    "yield_convention": "periodic",
+    "yield_rate": "0.0682"
+  },
+  {
+    "settlement_date": "2025-04-10",
+    "term_sheet": {
+      "amortization_schedule": null,
+      "business_day_convention": "modified_following",
+      "calendar": "weekend",
+      "coupon_rate": "0",
+      "coupon_steps": null,
+      "coupon_type": "zero",
+      "day_count": "ACT/365F",
+      "end_of_month": false,
+      "ex_coupon_days": 0,
+      "face_value": "100",
+      "first_coupon_date": null,
+      "frequency": 2,
+      "isin": "YUBI-ZERO-18",
+      "issue_date": "2023-09-12",
+      "maturity_date": "2034-09-09",
+      "redemption_pct": "100",
+      "settlement_lag_days": 2,
+      "stub": "short_first"
+    },
+    "yield_convention": "periodic",
+    "yield_rate": "0.0652"
+  },
+  {
+    "settlement_date": "2025-04-10",
+    "term_sheet": {
+      "amortization_schedule": null,
+      "business_day_convention": "modified_following",
+      "calendar": "weekend",
+      "coupon_rate": "0.045",
+      "coupon_steps": [
+        {
+          "coupon_rate": "0.065",
+          "effective_date": "2026-01-15"
+        },
+        {
+          "coupon_rate": "0.080",
+          "effective_date": "2028-01-15"
+        }
+      ],
+      "coupon_type": "step_up",
+      "day_count": "30/360_US",
+      "end_of_month": false,
+      "ex_coupon_days": 0,
+      "face_value": "100",
+      "first_coupon_date": null,
+      "frequency": 1,
+      "isin": "YUBI-STEP-19",
+      "issue_date": "2024-01-15",
+      "maturity_date": "2029-01-15",
+      "redemption_pct": "100",
+      "settlement_lag_days": 2,
+      "stub": "short_first"
+    },
+    "yield_convention": "periodic",
+    "yield_rate": "0.076"
+  },
+  {
+    "settlement_date": "2025-04-10",
+    "term_sheet": {
+      "amortization_schedule": [
+        {
+          "date": "2026-01-15",
+          "pct": "30"
+        },
+        {
+          "date": "2027-01-15",
+          "pct": "30"
+        },
+        {
+          "date": "2028-01-15",
+          "pct": "40"
+        }
+      ],
+      "business_day_convention": "modified_following",
+      "calendar": "weekend",
+      "coupon_rate": "0.0725",
+      "coupon_steps": null,
+      "coupon_type": "amortizing",
+      "day_count": "30/360_US",
+      "end_of_month": false,
+      "ex_coupon_days": 0,
+      "face_value": "1000",
+      "first_coupon_date": null,
+      "frequency": 1,
+      "isin": "YUBI-AMORT-20",
+      "issue_date": "2024-01-15",
+      "maturity_date": "2028-01-15",
+      "redemption_pct": "100",
+      "settlement_lag_days": 2,
+      "stub": "short_first"
+    },
+    "yield_convention": "periodic",
+    "yield_rate": "0.0595"
+  },
+  {
+    "settlement_date": "2025-04-10",
+    "term_sheet": {
+      "amortization_schedule": null,
+      "business_day_convention": "modified_following",
+      "calendar": "weekend",
+      "coupon_rate": "0.0712",
+      "coupon_steps": null,
+      "coupon_type": "fixed",
+      "day_count": "30E/360",
+      "end_of_month": false,
+      "ex_coupon_days": 0,
+      "face_value": "100",
+      "first_coupon_date": null,
+      "frequency": 1,
+      "isin": "YUBI-FIX-21",
+      "issue_date": "2023-06-14",
+      "maturity_date": "2030-06-12",
+      "redemption_pct": "100",
+      "settlement_lag_days": 2,
+      "stub": "short_first"
+    },
+    "yield_convention": "periodic",
+    "yield_rate": "0.0415"
+  },
+  {
+    "settlement_date": "2025-04-10",
+    "term_sheet": {
+      "amortization_schedule": null,
+      "business_day_convention": "modified_following",
+      "calendar": "weekend",
+      "coupon_rate": "0.0594",
+      "coupon_steps": null,
+      "coupon_type": "fixed",
+      "day_count": "ACT/365F",
+      "end_of_month": false,
+      "ex_coupon_days": 0,
+      "face_value": "100",
+      "first_coupon_date": null,
+      "frequency": 4,
+      "isin": "YUBI-FIX-22",
+      "issue_date": "2023-11-16",
+      "maturity_date": "2033-11-13",
+      "redemption_pct": "100",
+      "settlement_lag_days": 2,
+      "stub": "short_first"
+    },
+    "yield_convention": "periodic",
+    "yield_rate": "0.0817"
+  },
+  {
+    "settlement_date": "2025-04-10",
+    "term_sheet": {
+      "amortization_schedule": null,
+      "business_day_convention": "modified_following",
+      "calendar": "weekend",
+      "coupon_rate": "0.0655",
+      "coupon_steps": null,
+      "coupon_type": "fixed",
+      "day_count": "ACT/360",
+      "end_of_month": false,
+      "ex_coupon_days": 0,
+      "face_value": "100",
+      "first_coupon_date": null,
+      "frequency": 4,
+      "isin": "YUBI-FIX-23",
+      "issue_date": "2023-04-27",
+      "maturity_date": "2030-04-25",
+      "redemption_pct": "100",
+      "settlement_lag_days": 2,
+      "stub": "short_first"
+    },
+    "yield_convention": "periodic",
+    "yield_rate": "0.0619"
+  },
+  {
+    "settlement_date": "2025-04-10",
+    "term_sheet": {
+      "amortization_schedule": null,
+      "business_day_convention": "modified_following",
+      "calendar": "weekend",
+      "coupon_rate": "0",
+      "coupon_steps": null,
+      "coupon_type": "zero",
+      "day_count": "ACT/365F",
+      "end_of_month": false,
+      "ex_coupon_days": 0,
+      "face_value": "100",
+      "first_coupon_date": null,
+      "frequency": 4,
+      "isin": "YUBI-ZERO-24",
+      "issue_date": "2023-09-26",
+      "maturity_date": "2032-09-23",
+      "redemption_pct": "100",
+      "settlement_lag_days": 2,
+      "stub": "short_first"
+    },
+    "yield_convention": "periodic",
+    "yield_rate": "0.0699"
+  }
+]

@@ -1,0 +1,29 @@
+{
+  "day_count": "ACT/365F",
+  "freq": 2,
+  "interpolation": "linear_zero",
+  "nodes": [
+    {
+      "date": "2025-10-10",
+      "rate": "0.0580"
+    },
+    {
+      "date": "2026-04-10",
+      "rate": "0.0605"
+    },
+    {
+      "date": "2028-04-10",
+      "rate": "0.0640"
+    },
+    {
+      "date": "2030-04-10",
+      "rate": "0.0675"
+    },
+    {
+      "date": "2035-04-10",
+      "rate": "0.0710"
+    }
+  ],
+  "quote_type": "par",
+  "reference_date": "2025-04-10"
+}

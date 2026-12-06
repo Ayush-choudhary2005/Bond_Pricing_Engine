@@ -1,0 +1,282 @@
+{
+  "benchmark_100k": {
+    "price_bonds_per_sec": 3633431.7,
+    "risk_bonds_per_sec": 3391994.6,
+    "yield_solve_bonds_per_sec": 747105.5
+  },
+  "curve_example": {
+    "curve_clean_price_at_50bps": "81.429454",
+    "isin": "YUBI-FIX-03",
+    "solved_z_spread_bps": "50.0000"
+  },
+  "elapsed_seconds": 0.303,
+  "elasticity_example": {
+    "ci_95": [
+      12.8455,
+      14.1567
+    ],
+    "epsilon": 13.5011,
+    "r_squared": 0.918,
+    "recommended_quote": "92.042242",
+    "sample_size": 150
+  },
+  "parity": {
+    "max_rel_clean": 2.7405321398813265e-15,
+    "max_rel_convexity": 7.003525332668253e-16,
+    "max_rel_dirty": 2.7405321398813265e-15,
+    "max_rel_mod_dur": 4.21795628962118e-16
+  },
+  "portfolio_count": 25,
+  "portfolio_summary": [
+    {
+      "accrued": "0.000000",
+      "clean_price": "61.514939",
+      "convexity": "35.1617",
+      "dirty_price": "61.514939",
+      "dv01": "0.035731",
+      "isin": "YUBI-ZERO-00",
+      "mod_dur": "5.8085",
+      "type": "zero"
+    },
+    {
+      "accrued": "1.062500",
+      "clean_price": "94.856730",
+      "convexity": "13.7211",
+      "dirty_price": "95.919230",
+      "dv01": "0.030705",
+      "isin": "YUBI-STEP-01",
+      "mod_dur": "3.2011",
+      "type": "step_up"
+    },
+    {
+      "accrued": "17.118056",
+      "clean_price": "994.881565",
+      "convexity": "4.8120",
+      "dirty_price": "1011.999621",
+      "dv01": "0.165875",
+      "isin": "YUBI-AMORT-02",
+      "mod_dur": "1.6391",
+      "type": "amortizing"
+    },
+    {
+      "accrued": "1.014750",
+      "clean_price": "90.237492",
+      "convexity": "55.3770",
+      "dirty_price": "91.252242",
+      "dv01": "0.062532",
+      "isin": "YUBI-FIX-03",
+      "mod_dur": "6.8526",
+      "type": "fixed"
+    },
+    {
+      "accrued": "0.776712",
+      "clean_price": "97.624954",
+      "convexity": "3.8736",
+      "dirty_price": "98.401666",
+      "dv01": "0.016914",
+      "isin": "YUBI-FIX-04",
+      "mod_dur": "1.7189",
+      "type": "fixed"
+    },
+    {
+      "accrued": "0.219917",
+      "clean_price": "105.326478",
+      "convexity": "54.7504",
+      "dirty_price": "105.546395",
+      "dv01": "0.071298",
+      "isin": "YUBI-FIX-05",
+      "mod_dur": "6.7552",
+      "type": "fixed"
+    },
+    {
+      "accrued": "0.000000",
+      "clean_price": "59.425784",
+      "convexity": "38.8424",
+      "dirty_price": "59.425784",
+      "dv01": "0.035639",
+      "isin": "YUBI-ZERO-06",
+      "mod_dur": "5.9972",
+      "type": "zero"
+    },
+    {
+      "accrued": "1.062500",
+      "clean_price": "102.963062",
+      "convexity": "14.4524",
+      "dirty_price": "104.025562",
+      "dv01": "0.034223",
+      "isin": "YUBI-STEP-07",
+      "mod_dur": "3.2899",
+      "type": "step_up"
+    },
+    {
+      "accrued": "17.118056",
+      "clean_price": "1033.297104",
+      "convexity": "5.0787",
+      "dirty_price": "1050.415160",
+      "dv01": "0.177294",
+      "isin": "YUBI-AMORT-08",
+      "mod_dur": "1.6878",
+      "type": "amortizing"
+    },
+    {
+      "accrued": "0.305833",
+      "clean_price": "126.176328",
+      "convexity": "68.3404",
+      "dirty_price": "126.482161",
+      "dv01": "0.093613",
+      "isin": "YUBI-FIX-09",
+      "mod_dur": "7.4013",
+      "type": "fixed"
+    },
+    {
+      "accrued": "1.832822",
+      "clean_price": "125.078564",
+      "convexity": "48.5192",
+      "dirty_price": "126.911386",
+      "dv01": "0.078859",
+      "isin": "YUBI-FIX-10",
+      "mod_dur": "6.2137",
+      "type": "fixed"
+    },
+    {
+      "accrued": "3.640833",
+      "clean_price": "112.476273",
+      "convexity": "50.0568",
+      "dirty_price": "116.117107",
+      "dv01": "0.070879",
+      "isin": "YUBI-FIX-11",
+      "mod_dur": "6.1041",
+      "type": "fixed"
+    },
+    {
+      "accrued": "0.000000",
+      "clean_price": "50.369741",
+      "convexity": "72.3550",
+      "dirty_price": "50.369741",
+      "dv01": "0.041652",
+      "isin": "YUBI-ZERO-12",
+      "mod_dur": "8.2693",
+      "type": "zero"
+    },
+    {
+      "accrued": "1.062500",
+      "clean_price": "94.428144",
+      "convexity": "13.6817",
+      "dirty_price": "95.490644",
+      "dv01": "0.030522",
+      "isin": "YUBI-STEP-13",
+      "mod_dur": "3.1963",
+      "type": "step_up"
+    },
+    {
+      "accrued": "17.118056",
+      "clean_price": "993.390659",
+      "convexity": "4.8017",
+      "dirty_price": "1010.508715",
+      "dv01": "0.165438",
+      "isin": "YUBI-AMORT-14",
+      "mod_dur": "1.6372",
+      "type": "amortizing"
+    },
+    {
+      "accrued": "3.641528",
+      "clean_price": "102.424357",
+      "convexity": "17.6216",
+      "dirty_price": "106.065885",
+      "dv01": "0.038029",
+      "isin": "YUBI-FIX-15",
+      "mod_dur": "3.5854",
+      "type": "fixed"
+    },
+    {
+      "accrued": "0.034959",
+      "clean_price": "99.051723",
+      "convexity": "6.0199",
+      "dirty_price": "99.086682",
+      "dv01": "0.022642",
+      "isin": "YUBI-FIX-16",
+      "mod_dur": "2.2851",
+      "type": "fixed"
+    },
+    {
+      "accrued": "3.622167",
+      "clean_price": "98.466118",
+      "convexity": "17.7103",
+      "dirty_price": "102.088285",
+      "dv01": "0.036913",
+      "isin": "YUBI-FIX-17",
+      "mod_dur": "3.6158",
+      "type": "fixed"
+    },
+    {
+      "accrued": "0.000000",
+      "clean_price": "54.634303",
+      "convexity": "87.6740",
+      "dirty_price": "54.634303",
+      "dv01": "0.049851",
+      "isin": "YUBI-ZERO-18",
+      "mod_dur": "9.1245",
+      "type": "zero"
+    },
+    {
+      "accrued": "1.062500",
+      "clean_price": "96.189312",
+      "convexity": "13.8433",
+      "dirty_price": "97.251812",
+      "dv01": "0.031278",
+      "isin": "YUBI-STEP-19",
+      "mod_dur": "3.2161",
+      "type": "step_up"
+    },
+    {
+      "accrued": "17.118056",
+      "clean_price": "1021.710827",
+      "convexity": "4.9981",
+      "dirty_price": "1038.828883",
+      "dv01": "0.173821",
+      "isin": "YUBI-AMORT-20",
+      "mod_dur": "1.6732",
+      "type": "amortizing"
+    },
+    {
+      "accrued": "5.893778",
+      "clean_price": "113.553193",
+      "convexity": "23.5186",
+      "dirty_price": "119.446971",
+      "dv01": "0.049661",
+      "isin": "YUBI-FIX-21",
+      "mod_dur": "4.1576",
+      "type": "fixed"
+    },
+    {
+      "accrued": "0.911342",
+      "clean_price": "86.353779",
+      "convexity": "50.7275",
+      "dirty_price": "87.265122",
+      "dv01": "0.056064",
+      "isin": "YUBI-FIX-22",
+      "mod_dur": "6.4246",
+      "type": "fixed"
+    },
+    {
+      "accrued": "1.364583",
+      "clean_price": "101.951656",
+      "convexity": "20.8031",
+      "dirty_price": "103.316239",
+      "dv01": "0.043511",
+      "isin": "YUBI-FIX-23",
+      "mod_dur": "4.2114",
+      "type": "fixed"
+    },
+    {
+      "accrued": "0.000000",
+      "clean_price": "59.632517",
+      "convexity": "55.5619",
+      "dirty_price": "59.632517",
+      "dv01": "0.043723",
+      "isin": "YUBI-ZERO-24",
+      "mod_dur": "7.3321",
+      "type": "zero"
+    }
+  ]
+}

@@ -8,3 +8,4 @@
 | Schedule accrual dates | Unadjusted accrual dates (`accrual_start`, `accrual_end`), adjusted `payment_date` | Guarantees gap-free/overlap-free tiling of `[issue_date, maturity]` and prevents period collapse on holidays; standard for fixed-rate bonds. | Business-day adjusted accrual dates |
 | Ex-coupon window | Calendar days prior to `accrual_end` | Matches common corporate/sovereign convention where `ex_coupon_days` is a calendar-day record window; negative AI equals `-coupon * rem_yf`. | Business-day lookback |
 | Curve extrapolation | Flat on continuous zero rate beyond ends (`DF(0) = 1`) | Prevents negative forward rates or explosive DFs at long tenors while preserving `DF(0) = 1`. | Linear extrapolation on zero rates |
+| Z-spread convention | Continuous spread `DF(t) * exp(-z * t)` with `t = (w+k-1)/f` | Matches continuous zero-rate curve representation and ensures exact parity with `YieldConvention.CONTINUOUS` on a flat curve. | Periodic Z-spread |

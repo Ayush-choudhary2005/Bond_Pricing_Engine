@@ -8,7 +8,7 @@ from decimal import Decimal, localcontext
 
 from yubi_bond.cashflows import CashFlow, SettlementCashFlows, slice_cashflows_for_settlement
 from yubi_bond.config import ONE, ZERO, ctx
-from yubi_bond.daycount import year_fraction
+from yubi_bond.daycount import DayCount, year_fraction
 from yubi_bond.models import CouponType, TermSheet, YieldConvention
 
 
@@ -56,6 +56,20 @@ def _to_periodic_yield(y: Decimal, freq: int, convention: YieldConvention) -> De
     return y
 
 
+def zero_coupon_time_years(
+    settlement_date: date,
+    maturity_date: date,
+    day_count: DayCount,
+) -> Decimal:
+    """Time to maturity in years for a zero-coupon bond.
+
+    ACT/ACT ICMA requires a single coupon reference period; for multi-period
+    zero-coupon bonds without coupon periods, fall back to ACT/ACT ISDA.
+    """
+    dc = DayCount.ACT_ACT_ISDA if day_count == DayCount.ACT_ACT_ICMA else day_count
+    return year_fraction(settlement_date, maturity_date, dc, is_termination=True)
+
+
 def discount_factors_and_times(
     term_sheet: TermSheet,
     settlement_date: date,
@@ -76,11 +90,10 @@ def discount_factors_and_times(
         amounts = [cf.total for cf in flows]
 
         if term_sheet.coupon_type == CouponType.ZERO:
-            t = year_fraction(
+            t = zero_coupon_time_years(
                 settlement_date,
                 term_sheet.maturity_date,
                 term_sheet.day_count,
-                is_termination=True,
             )
             times = [t]
             t_periods = t * f
@@ -118,9 +131,6 @@ def discount_factors_and_times(
 
         y_per = _to_periodic_yield(yield_rate, term_sheet.frequency, yield_convention)
         y_over_f = y_per / f
-        base = ONE + y_over_f
-        if base <= ZERO:
-            raise PricingError(f"Yield {yield_rate} violates 1 + y/f > 0")
 
         # Last coupon period: simple interest P_dirty = CF / (1 + w * y/f)
         if n == 1 and sc.w <= ONE:
@@ -129,6 +139,9 @@ def discount_factors_and_times(
                 raise PricingError(f"Yield {yield_rate} violates 1 + w*y/f > 0")
             dfs = [ONE / denom]
         else:
+            base = ONE + y_over_f
+            if base <= ZERO:
+                raise PricingError(f"Yield {yield_rate} violates 1 + y/f > 0")
             w_df = ONE / _decimal_pow(base, sc.w)
             dfs = []
             cur_df = w_df

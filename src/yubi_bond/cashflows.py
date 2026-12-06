@@ -147,6 +147,12 @@ def build_cashflows(term_sheet: TermSheet) -> list[CashFlow]:
         return flows
 
 
+def settlement_date_from_trade(term_sheet: TermSheet, trade_date: date) -> date:
+    """Compute settlement date as ``trade_date + settlement_lag_days`` business days."""
+    cal = resolve_calendar(term_sheet.calendar)
+    return cal.add_business_days(trade_date, term_sheet.settlement_lag_days)
+
+
 def slice_cashflows_for_settlement(
     term_sheet: TermSheet,
     settlement_date: date,

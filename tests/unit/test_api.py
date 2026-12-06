@@ -24,6 +24,10 @@ SAMPLE_BOND = {
 
 @pytest.mark.unit
 def test_api_happy_paths() -> None:
+    ui = client.get("/")
+    assert ui.status_code == 200
+    assert "Yubi High-Precision Bond Pricing Engine" in ui.text
+
     h = client.get("/health")
     assert h.status_code == 200
     assert h.json()["status"] == "ok"

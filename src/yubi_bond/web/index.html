@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yubi High-Precision Bond Pricing Engine</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --danger: #f87171;
+      --ok: #34d399;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+      line-height: 1.45;
+    }
+    h1 { font-size: 1.35rem; margin: 0 0 4px 0; }
+    .subtitle { color: var(--muted); font-size: 0.9rem; margin-bottom: 18px; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 18px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .card h2 { font-size: 1rem; margin: 0 0 12px 0; color: var(--accent); }
+    label { display: block; font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 7px 9px;
+      margin-top: 3px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+    }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .actions { display: flex; gap: 10px; margin-top: 14px; }
+    button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--accent);
+      color: #0f172a;
+    }
+    button.secondary { background: #334155; color: var(--text); }
+    .error {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: rgba(248, 113, 113, 0.14);
+      border: 1px solid var(--danger);
+      color: var(--danger);
+      font-size: 0.85rem;
+      display: none;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .metric {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+    }
+    .metric .k { font-size: 0.75rem; color: var(--muted); }
+    .metric .v { font-size: 1.05rem; font-weight: 600; font-family: ui-monospace, monospace; margin-top: 2px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 8px; }
+    th, td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
+    svg { width: 100%; height: 210px; background: #0f172a; border: 1px solid var(--border); border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <h1>Yubi High-Precision Bond Pricing Engine</h1>
+    <div class="subtitle">Two-tier engine: 40-digit Decimal reference &amp; NumPy vectorized batch</div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Term Sheet &amp; Market Inputs</h2>
+      <div class="row2">
+        <div>
+          <label for="isin">ISIN / ID</label>
+          <input id="isin" value="IN0020240019" />
+        </div>
+        <div>
+          <label for="coupon_type">Coupon Type</label>
+          <select id="coupon_type">
+            <option value="fixed" selected>fixed</option>
+            <option value="zero">zero</option>
+          </select>
+        </div>
+      </div>
+      <div class="row2">
+        <div>
+          <label for="face_value">Face Value</label>
+          <input id="face_value" value="100" />
+        </div>
+        <div>
+          <label for="coupon_rate">Coupon Rate (decimal)</label>
+          <input id="coupon_rate" value="0.0718" />
+        </div>
+      </div>
+      <div class="row2">
+        <div>
+          <label for="frequency">Frequency</label>
+          <select id="frequency">
+            <option value="1">1 (Annual)</option>
+            <option value="2" selected>2 (Semi-Annual)</option>
+            <option value="4">4 (Quarterly)</option>
+            <option value="12">12 (Monthly)</option>
+          </select>
+        </div>
+        <div>
+          <label for="day_count">Day Count</label>
+          <select id="day_count">
+            <option value="ACT/ACT_ICMA" selected>ACT/ACT_ICMA</option>
+            <option value="ACT/ACT_ISDA">ACT/ACT_ISDA</option>
+            <option value="30/360_US">30/360_US</option>
+            <option value="30E/360">30E/360</option>
+            <option value="30E/360_ISDA">30E/360_ISDA</option>
+            <option value="ACT/360">ACT/360</option>
+            <option value="ACT/365F">ACT/365F</option>
+          </select>
+        </div>
+      </div>
+      <div class="row2">
+        <div>
+          <label for="issue_date">Issue Date</label>
+          <input id="issue_date" type="date" value="2024-01-15" />
+        </div>
+        <div>
+          <label for="maturity_date">Maturity Date</label>
+          <input id="maturity_date" type="date" value="2034-01-15" />
+        </div>
+      </div>
+      <div class="row2">
+        <div>
+          <label for="settlement_date">Settlement Date</label>
+          <input id="settlement_date" type="date" value="2025-04-10" />
+        </div>
+        <div>
+          <label for="yield_convention">Yield Convention</label>
+          <select id="yield_convention">
+            <option value="periodic" selected>periodic</option>
+            <option value="annual">annual</option>
+            <option value="continuous">continuous</option>
+            <option value="simple">simple</option>
+          </select>
+        </div>
+      </div>
+      <div class="row2">
+        <div>
+          <label for="yield_rate">Yield (for Price &amp; Risk)</label>
+          <input id="yield_rate" value="0.0685" />
+        </div>
+        <div>
+          <label for="target_price">Clean Price (for Solve Yield)</label>
+          <input id="target_price" value="102.00" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="btn-price" type="button">Price &amp; Risk from Yield</button>
+        <button id="btn-yield" type="button" class="secondary">Solve Yield from Price</button>
+      </div>
+      <div id="error-box" class="error"></div>
+    </div>
+
+    <div class="card">
+      <h2>Pricing &amp; Risk Results</h2>
+      <div class="metrics">
+        <div class="metric"><div class="k">Clean Price</div><div class="v" id="m-clean">-</div></div>
+        <div class="metric"><div class="k">Dirty Price</div><div class="v" id="m-dirty">-</div></div>
+        <div class="metric"><div class="k">Accrued Interest</div><div class="v" id="m-ai">-</div></div>
+        <div class="metric"><div class="k">Modified Duration</div><div class="v" id="m-dur">-</div></div>
+        <div class="metric"><div class="k">Convexity</div><div class="v" id="m-conv">-</div></div>
+        <div class="metric"><div class="k">DV01</div><div class="v" id="m-dv01">-</div></div>
+      </div>
+
+      <h2>Price–Yield Curve</h2>
+      <svg id="py-chart" viewBox="0 0 560 210" aria-label="Price-Yield Curve"></svg>
+
+      <h2 style="margin-top: 14px;">Future Cash Flows</h2>
+      <div style="max-height: 220px; overflow-y: auto;">
+        <table>
+          <thead>
+            <tr><th>Date</th><th>Interest</th><th>Principal</th><th>Total</th></tr>
+          </thead>
+          <tbody id="cf-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const fmt = (v) => Number(v).toFixed(6);
+
+    function showError(msg) {
+      const box = document.getElementById("error-box");
+      if (!msg) {
+        box.style.display = "none";
+        box.textContent = "";
+      } else {
+        box.style.display = "block";
+        box.textContent = msg;
+      }
+    }
+
+    function readTermSheet() {
+      const ctype = document.getElementById("coupon_type").value;
+      return {
+        isin: document.getElementById("isin").value.trim(),
+        face_value: document.getElementById("face_value").value.trim(),
+        coupon_rate: ctype === "zero" ? "0" : document.getElementById("coupon_rate").value.trim(),
+        coupon_type: ctype,
+        frequency: Number(document.getElementById("frequency").value),
+        day_count: document.getElementById("day_count").value,
+        issue_date: document.getElementById("issue_date").value,
+        maturity_date: document.getElementById("maturity_date").value,
+      };
+    }
+
+    async function postJson(url, payload) {
+      const resp = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await resp.json();
+      if (!resp.ok) {
+        const field = data.field ? ` (${data.field})` : "";
+        throw new Error(`${data.code || "ERROR"}${field}: ${data.message || resp.statusText}`);
+      }
+      return data;
+    }
+
+    function renderCashflows(flows) {
+      const body = document.getElementById("cf-body");
+      body.innerHTML = "";
+      for (const cf of flows) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${cf.date}</td><td>${fmt(cf.interest)}</td><td>${fmt(cf.principal)}</td><td>${fmt(cf.total)}</td>`;
+        body.appendChild(tr);
+      }
+    }
+
+    function renderChart(points, activeY, activeP) {
+      const svg = document.getElementById("py-chart");
+      if (!points.length) { svg.innerHTML = ""; return; }
+      const W = 560, H = 210, padL = 52, padR = 16, padT = 14, padB = 28;
+      const ys = points.map((p) => p.y);
+      const ps = points.map((p) => p.p);
+      const minY = Math.min(...ys), maxY = Math.max(...ys);
+      const minP = Math.min(...ps), maxP = Math.max(...ps);
+      const spanY = maxY - minY || 1e-4;
+      const spanP = maxP - minP || 1e-4;
+      const sx = (y) => padL + ((y - minY) / spanY) * (W - padL - padR);
+      const sy = (p) => H - padB - ((p - minP) / spanP) * (H - padT - padB);
+
+      const dAttr = points
+        .map((pt, i) => `${i === 0 ? "M" : "L"} ${sx(pt.y).toFixed(1)} ${sy(pt.p).toFixed(1)}`)
+        .join(" ");
+
+      const cx = sx(activeY).toFixed(1);
+      const cy = sy(activeP).toFixed(1);
+      svg.innerHTML = `
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="#334155" />
+        <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="#334155" />
+        <path d="${dAttr}" fill="none" stroke="#38bdf8" stroke-width="2.2" />
+        <circle cx="${cx}" cy="${cy}" r="4.5" fill="#34d399" />
+        <text x="${padL}" y="${H - 8}" fill="#94a3b8" font-size="11">${(minY * 100).toFixed(1)}%</text>
+        <text x="${W - padR - 36}" y="${H - 8}" fill="#94a3b8" font-size="11">${(maxY * 100).toFixed(1)}%</text>
+        <text x="6" y="${padT + 10}" fill="#94a3b8" font-size="11">${maxP.toFixed(1)}</text>
+        <text x="6" y="${H - padB}" fill="#94a3b8" font-size="11">${minP.toFixed(1)}</text>
+      `;
+    }
+
+    async function runPriceAndRisk() {
+      showError("");
+      try {
+        const ts = readTermSheet();
+        const settle = document.getElementById("settlement_date").value;
+        const y = document.getElementById("yield_rate").value.trim();
+        const yc = document.getElementById("yield_convention").value;
+
+        const [risk, sched] = await Promise.all([
+          postJson("/risk", { term_sheet: ts, settlement_date: settle, yield_rate: y, yield_convention: yc }),
+          postJson("/schedule", { term_sheet: ts, settlement_date: settle }),
+        ]);
+
+        document.getElementById("m-clean").textContent = fmt(risk.clean_price);
+        document.getElementById("m-dirty").textContent = fmt(risk.dirty_price);
+        document.getElementById("m-ai").textContent = fmt(risk.accrued_interest);
+        document.getElementById("m-dur").textContent = fmt(risk.modified_duration);
+        document.getElementById("m-conv").textContent = fmt(risk.convexity);
+        document.getElementById("m-dv01").textContent = fmt(risk.dv01);
+        document.getElementById("target_price").value = fmt(risk.clean_price);
+        renderCashflows(sched.cashflows);
+
+        const yNum = Number(y);
+        const grid = [];
+        for (let i = -7; i <= 7; i++) {
+          const gy = Math.max(-0.02, yNum + i * 0.005);
+          grid.push({ term_sheet: ts, settlement_date: settle, yield_rate: gy, yield_convention: yc });
+        }
+        const batch = await postJson("/batch", { items: grid, mode: "price" });
+        const pts = batch.results
+          .filter((r) => r.ok)
+          .map((r) => ({ y: r.yield_rate, p: r.clean_price }));
+        renderChart(pts, yNum, Number(risk.clean_price));
+      } catch (err) {
+        showError(err.message);
+      }
+    }
+
+    async function runSolveYield() {
+      showError("");
+      try {
+        const ts = readTermSheet();
+        const settle = document.getElementById("settlement_date").value;
+        const price = document.getElementById("target_price").value.trim();
+        const yc = document.getElementById("yield_convention").value;
+        const res = await postJson("/yield", {
+          term_sheet: ts,
+          settlement_date: settle,
+          price: price,
+          price_type: "clean",
+          yield_convention: yc,
+        });
+        document.getElementById("yield_rate").value = Number(res.yield_rate).toFixed(8);
+        await runPriceAndRisk();
+      } catch (err) {
+        showError(err.message);
+      }
+    }
+
+    document.getElementById("btn-price").addEventListener("click", runPriceAndRisk);
+    document.getElementById("btn-yield").addEventListener("click", runSolveYield);
+    window.addEventListener("DOMContentLoaded", runPriceAndRisk);
+  </script>
+</body>
+</html>

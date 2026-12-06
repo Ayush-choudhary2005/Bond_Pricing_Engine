@@ -4,7 +4,7 @@
 - **Candidate:** `Ayush Choudhary`
 - **Roll:** `23BCE7299`
 - **Repository:** `https://github.com/Ayush-choudhary2005/Bond_Pricing_Engine`
-- **Commit SHA:** ``
+- **Commit SHA:** `871bda2dfb787a52f6405f94e29bd75eb2c22ea6`
 
 ## 1. Problem Definition
 Fixed-income desks require exact, convention-faithful valuation (day counts, stubs, ex-coupon windows, curves) alongside high-throughput batch analytics. Floating-point shortcuts introduce rounding drift in accrued interest and duration, while pure arbitrary-precision loops cannot scale to large portfolios. This engine solves both with a two-tier architecture and models price elasticity of demand under both market sensitivity and dealer quoting interpretations.

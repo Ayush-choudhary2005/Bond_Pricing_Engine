@@ -4,3 +4,4 @@
 |---|---|---|---|
 | CLI framework | `argparse` (stdlib) | Zero extra runtime dependencies; keeps Docker image and lockfile minimal. | `typer`, `click` |
 | Python version | `>=3.12` in Docker (`3.12.x-slim`), compatible with `3.12+` | Matches target spec (`Python 3.12`) while allowing local Python `3.14` dev/test if 3.12 is not installed natively. | Strict `<3.13` locally |
+| Docker base image | `python:3.12.9-slim-bookworm` | Exact pinned Python 3.12 Debian slim tag for reproducible builds; Docker is not installed in the local dev container so `make run-local` is used locally. | `python:3.12-slim` (unpinned minor) |

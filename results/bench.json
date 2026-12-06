@@ -1,0 +1,77 @@
+{
+  "accuracy_500_bonds": {
+    "analytic_vs_fd_1bp_dur_max_rel_err": 3.4021730134938485e-07,
+    "fast_vs_ref_clean_price_max_rel_err": 2.8438473161825474e-15,
+    "fast_vs_ref_clean_price_mean_rel_err": 2.146640798734612e-16,
+    "fast_vs_ref_mod_dur_max_rel_err": 6.697076184331763e-16,
+    "fast_vs_ref_mod_dur_mean_rel_err": 1.1033815431109439e-16
+  },
+  "environment": {
+    "cpu_model": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+    "logical_cores": 8,
+    "numpy_version": "2.5.4",
+    "python_version": "3.14.4",
+    "ram_gb": 14.82,
+    "runtime": "native"
+  },
+  "fast_vectorized": {
+    "1000": {
+      "price_bonds_per_sec": 4452974.4,
+      "price_median_ms": 0.225,
+      "risk_bonds_per_sec": 4078054.1,
+      "risk_median_ms": 0.245,
+      "yield_bonds_per_sec": 828193.0,
+      "yield_median_ms": 1.207
+    },
+    "10000": {
+      "price_bonds_per_sec": 4340609.3,
+      "price_median_ms": 2.304,
+      "risk_bonds_per_sec": 4296416.7,
+      "risk_median_ms": 2.328,
+      "yield_bonds_per_sec": 881762.8,
+      "yield_median_ms": 11.341
+    },
+    "100000": {
+      "price_bonds_per_sec": 3659752.6,
+      "price_median_ms": 27.324,
+      "risk_bonds_per_sec": 3456557.3,
+      "risk_median_ms": 28.931,
+      "yield_bonds_per_sec": 723794.3,
+      "yield_median_ms": 138.161
+    },
+    "1000000": {
+      "price_bonds_per_sec": 3249970.9,
+      "price_median_ms": 307.695,
+      "risk_bonds_per_sec": 3035920.3,
+      "risk_median_ms": 329.389,
+      "yield_bonds_per_sec": 623720.3,
+      "yield_median_ms": 1603.283
+    }
+  },
+  "reference_single_bond": {
+    "price_p50_ms": 0.2032,
+    "price_p95_ms": 0.2541,
+    "price_p99_ms": 0.2915,
+    "price_per_sec": 4922.3,
+    "yield_p50_ms": 0.6821,
+    "yield_p95_ms": 0.8226,
+    "yield_p99_ms": 0.9327,
+    "yield_per_sec": 1466.4
+  },
+  "schedule_cache_500_bonds": {
+    "cold_miss_ms": 13.841,
+    "speedup": 2.2,
+    "warm_hit_ms": 6.2
+  },
+  "solver_distribution_500_bonds": {
+    "bisection_fallback_rate": 0.074,
+    "max_iterations": 18,
+    "max_residual": 9.868292135201188e-15,
+    "median_iterations": 5.0
+  },
+  "worker_scaling_10k_bonds_per_sec": {
+    "1": 5425.4,
+    "2": 8841.2,
+    "4": 16453.5
+  }
+}

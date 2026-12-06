@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=75.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yubi_bond"
+version = "0.1.0"
+description = "High-Precision Bond Pricing Engine (Two-tier Decimal reference & NumPy fast path)"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy",
+    "pydantic",
+    "fastapi",
+    "uvicorn",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "hypothesis",
+    "pytest-cov",
+    "ruff",
+    "mypy",
+    "httpx",
+]
+
+[project.scripts]
+yubi-bond = "yubi_bond.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+yubi_bond = ["web/*.html", "py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers --strict-config"
+markers = [
+    "unit: unit tests",
+    "invariant: mathematical and financial invariant tests",
+    "edge: edge-case tests",
+    "property: hypothesis property-based tests",
+    "parity: reference vs fast engine parity tests",
+    "slow: slower stress or large-batch tests",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src"
+packages = ["yubi_bond"]
+warn_unused_ignores = true

@@ -31,6 +31,63 @@ class RiskResult:
     yield_elasticity: Decimal
 
 
+@dataclass(frozen=True, slots=True)
+class EffectiveRiskResult:
+    """Bump-and-reprice effective duration, convexity, and DV01."""
+
+    dirty_price: Decimal
+    effective_duration: Decimal
+    effective_convexity: Decimal
+    effective_dv01: Decimal
+    bump: Decimal
+
+
+def effective_risk(
+    term_sheet: TermSheet,
+    settlement_date: date,
+    yield_rate: Decimal,
+    yield_convention: YieldConvention = YieldConvention.PERIODIC,
+    *,
+    bump: Decimal = BPS,
+) -> EffectiveRiskResult:
+    """Compute effective duration and convexity via central parallel yield bumps."""
+    if bump <= ZERO:
+        raise PricingError(f"Bump size must be positive; got {bump}")
+    with localcontext(ctx()):
+        p0 = price_from_yield(term_sheet, settlement_date, yield_rate, yield_convention).dirty
+        p_up = price_from_yield(
+            term_sheet, settlement_date, yield_rate + bump, yield_convention
+        ).dirty
+        p_dn = price_from_yield(
+            term_sheet, settlement_date, yield_rate - bump, yield_convention
+        ).dirty
+        two = Decimal("2")
+        eff_dur = (p_dn - p_up) / (two * bump * p0)
+        eff_conv = (p_up - two * p0 + p_dn) / (bump * bump * p0)
+        eff_dv01 = eff_dur * p0 * BPS
+        return EffectiveRiskResult(
+            dirty_price=p0,
+            effective_duration=eff_dur,
+            effective_convexity=eff_conv,
+            effective_dv01=eff_dv01,
+            bump=bump,
+        )
+
+
+def estimate_price_change(
+    dirty_price: Decimal,
+    duration: Decimal,
+    convexity: Decimal,
+    delta_y: Decimal,
+) -> tuple[Decimal, Decimal]:
+    """Second-order Taylor price-change estimate: ``(delta_p, estimated_new_price)``."""
+    with localcontext(ctx()):
+        half = Decimal("0.5")
+        rel_change = -duration * delta_y + half * convexity * delta_y * delta_y
+        delta_p = dirty_price * rel_change
+        return delta_p, dirty_price + delta_p
+
+
 def analytic_risk(
     term_sheet: TermSheet,
     settlement_date: date,

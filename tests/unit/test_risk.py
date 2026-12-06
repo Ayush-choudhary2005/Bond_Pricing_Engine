@@ -11,7 +11,7 @@ from yubi_bond.config import ctx
 from yubi_bond.daycount import DayCount
 from yubi_bond.models import AmortizationStep, CouponStep, CouponType, TermSheet, YieldConvention
 from yubi_bond.reference.pricing import price_from_yield
-from yubi_bond.reference.risk import analytic_risk
+from yubi_bond.reference.risk import analytic_risk, effective_risk, estimate_price_change
 
 
 def _fd_risk(
@@ -93,3 +93,33 @@ def test_analytic_risk_matches_central_finite_differences(
         with localcontext(ctx()):
             assert risk.dv01 == risk.modified_duration * risk.dirty_price * Decimal("0.0001")
             assert risk.yield_elasticity == -risk.modified_duration * y
+
+
+@pytest.mark.unit
+def test_effective_risk_and_price_change_estimate() -> None:
+    ts = TermSheet(
+        isin="EFF1",
+        face_value="100",
+        coupon_rate="0.06",
+        frequency=2,
+        day_count=DayCount.ACT_ACT_ICMA,
+        issue_date=date(2024, 1, 15),
+        maturity_date=date(2034, 1, 15),
+    )
+    settle = date(2025, 4, 10)
+    y = Decimal("0.055")
+
+    ar = analytic_risk(ts, settle, y)
+    er = effective_risk(ts, settle, y)
+    assert abs(er.effective_duration - ar.modified_duration) < Decimal("1e-5")
+    assert abs(er.effective_convexity - ar.convexity) < Decimal("1e-3")
+
+    # Test 50 bps parallel shift: duration+convexity estimate vs full repricing
+    dy = Decimal("0.005")
+    delta_p_est, p_est = estimate_price_change(
+        ar.dirty_price, ar.modified_duration, ar.convexity, dy
+    )
+    p_actual = price_from_yield(ts, settle, y + dy).dirty
+    assert abs(p_est - p_actual) < Decimal("0.01")
+    with localcontext(ctx()):
+        assert abs(delta_p_est - (p_est - ar.dirty_price)) < Decimal("1e-36")

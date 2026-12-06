@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import csv
+import json
 from collections.abc import Sequence
 from datetime import date
-from decimal import Decimal, localcontext
+from decimal import Decimal, InvalidOperation, localcontext
 from enum import Enum
+from pathlib import Path
 
 import numpy as np
 
@@ -272,3 +275,115 @@ def bootstrap_par_curve(
             day_count=day_count,
             interpolation=interpolation,
         )
+
+
+def _parse_rate_decimal(raw: object, context_label: str) -> Decimal:
+    if isinstance(raw, bool):
+        raise CurveError(f"Invalid boolean rate at {context_label}")
+    try:
+        d = raw if isinstance(raw, Decimal) else Decimal(str(raw).strip())
+    except InvalidOperation as exc:
+        raise CurveError(f"Malformed numeric rate {raw!r} at {context_label}") from exc
+    if not d.is_finite():
+        raise CurveError(f"Non-finite rate {raw!r} at {context_label}")
+    return d
+
+
+def _validate_curve_staleness(
+    reference_date: date,
+    *,
+    as_of: date | None = None,
+    max_age_days: int | None = None,
+) -> None:
+    if as_of is not None and max_age_days is not None:
+        age = (as_of - reference_date).days
+        if age > max_age_days:
+            raise CurveError(
+                f"Stale curve: reference_date {reference_date} is {age} days old "
+                f"(max {max_age_days})"
+            )
+
+
+def load_curve_json(
+    path: str | Path,
+    *,
+    as_of: date | None = None,
+    max_age_days: int | None = None,
+) -> ZeroCurve:
+    """Load and validate a ``ZeroCurve`` (zero or par quotes) from a JSON file."""
+    raw = json.loads(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(raw, dict) or "reference_date" not in raw or "nodes" not in raw:
+        raise CurveError("Curve JSON must be an object with 'reference_date' and 'nodes'")
+
+    ref_date = date.fromisoformat(str(raw["reference_date"]))
+    _validate_curve_staleness(ref_date, as_of=as_of, max_age_days=max_age_days)
+
+    dc = DayCount(raw.get("day_count", DayCount.ACT_365F.value))
+    interp = InterpolationMethod(raw.get("interpolation", InterpolationMethod.LINEAR_ZERO.value))
+    quote_type = str(raw.get("quote_type", "zero")).lower()
+    freq = int(raw.get("freq", 2))
+
+    nodes: list[tuple[date, Decimal]] = []
+    for item in raw["nodes"]:
+        if not isinstance(item, dict) or "date" not in item:
+            raise CurveError("Each curve node must have 'date' and 'rate' (or 'df')")
+        d = date.fromisoformat(str(item["date"]))
+        if "df" in item:
+            df = _parse_rate_decimal(item["df"], str(d))
+            if df <= ZERO:
+                raise CurveError(f"Discount factor must be positive at {d}; got {df}")
+            with localcontext(ctx()):
+                t = year_fraction(ref_date, d, dc, is_termination=True)
+                if t <= ZERO:
+                    raise CurveError(f"Curve node {d} must be after {ref_date}")
+                rate = -df.ln() / t
+        elif "rate" in item:
+            rate = _parse_rate_decimal(item["rate"], str(d))
+        else:
+            raise CurveError(f"Node at {d} missing 'rate' or 'df'")
+        nodes.append((d, rate))
+
+    if quote_type == "par":
+        return bootstrap_par_curve(
+            ref_date, nodes, freq=freq, day_count=dc, interpolation=interp
+        )
+    if quote_type == "zero":
+        return ZeroCurve(ref_date, nodes, day_count=dc, interpolation=interp)
+    raise CurveError(f"Unsupported quote_type: {quote_type!r}")
+
+
+def load_curve_csv(
+    path: str | Path,
+    reference_date: date,
+    *,
+    day_count: DayCount = DayCount.ACT_365F,
+    interpolation: InterpolationMethod = InterpolationMethod.LINEAR_ZERO,
+    quote_type: str = "zero",
+    freq: int = 2,
+    as_of: date | None = None,
+    max_age_days: int | None = None,
+) -> ZeroCurve:
+    """Load and validate a ``ZeroCurve`` from a CSV file with ``date,rate`` columns."""
+    _validate_curve_staleness(reference_date, as_of=as_of, max_age_days=max_age_days)
+    nodes: list[tuple[date, Decimal]] = []
+    with Path(path).open("r", encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f)
+        if not reader.fieldnames or "date" not in reader.fieldnames or "rate" not in reader.fieldnames:
+            raise CurveError("Curve CSV must contain 'date' and 'rate' columns")
+        for row_idx, row in enumerate(reader, start=2):
+            try:
+                d = date.fromisoformat(str(row["date"]).strip())
+            except Exception as exc:
+                raise CurveError(f"Malformed date at CSV row {row_idx}: {row.get('date')!r}") from exc
+            rate = _parse_rate_decimal(row["rate"], f"row {row_idx}")
+            nodes.append((d, rate))
+
+    if quote_type == "par":
+        return bootstrap_par_curve(
+            reference_date, nodes, freq=freq, day_count=day_count, interpolation=interpolation
+        )
+    if quote_type == "zero":
+        return ZeroCurve(
+            reference_date, nodes, day_count=day_count, interpolation=interpolation
+        )
+    raise CurveError(f"Unsupported quote_type: {quote_type!r}")
